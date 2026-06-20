@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Painel Professor - RAJCRIPTO</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+
+<header>
+
+<div class="logo">
+🟩 RAJCRIPTO
+</div>
+
+</header>
+
+
+
+<section class="professor">
+
+
+<h1>👨‍🏫 Painel do Professor</h1>
+
+<p>Adicionar RAJCRIPTO ao aluno</p>
+
+
+
+<div class="formulario">
+
+
+<label>Aluno:</label>
+
+
+<select id="aluno">
+
+<option>Marcelo Santos</option>
+<option>João Pedro</option>
+<option>Maria Clara</option>
+<option>Ana Beatriz</option>
+<option>Pedro Henrique</option>
+<option>Lucas Gabriel</option>
+<option>Gabriel Silva</option>
+<option>Matheus Oliveira</option>
+<option>Rafael Souza</option>
+<option>Gustavo Lima</option>
+<option>Felipe Costa</option>
+<option>Arthur Martins</option>
+<option>Bruno Alves</option>
+<option>Carolina Mendes</option>
+<option>Juliana Ferreira</option>
+<option>Larissa Rodrigues</option>
+<option>Beatriz Almeida</option>
+<option>Isabela Rocha</option>
+<option>Eduardo Santos</option>
+<option>Vinicius Pereira</option>
+<option>Thiago Ribeiro</option>
+<option>Daniel Moreira</option>
+<option>Camila Barbosa</option>
+<option>Mariana Lopes</option>
+<option>Henrique Carvalho</option>
+<option>Raquely Sales</option>
+<option>Antônio Medeiros</option>
+
+</select>
+
+
+
+<br><br>
+
+
+
+<label>Quantidade de RAJ:</label>
+
+
+<input 
+type="number" 
+id="quantidade" 
+placeholder="Ex: 10">
+
+
+
+<br><br>
+
+
+
+<button id="adicionar">
+
+Adicionar RAJ
+
+</button>
+
+
+
+<br><br>
+
+
+
+<button id="resetar">
+
+Resetar RAJ
+
+</button>
+
+
+
+<br><br>
+
+
+
+<button id="sair">
+
+Sair
+
+</button>
+
+
+
+</div>
+
+
+</section>
+
+
+
+
+<script>
+
+
+
+document.getElementById("adicionar").onclick = function(){
+
+
+let aluno =
+document.getElementById("aluno").value;
+
+
+let quantidade =
+Number(document.getElementById("quantidade").value);
+
+
+
+if(!quantidade || quantidade <= 0){
+
+alert("Digite uma quantidade válida");
+
+return;
+
+}
+
+
+
+let saldo =
+Number(localStorage.getItem("raj_" + aluno)) || 0;
+
+
+
+localStorage.setItem(
+"raj_" + aluno,
+saldo + quantidade
+);
+
+
+
+alert(
+"✔ RAJ adicionados para " + aluno
+);
+
+
+
+document.getElementById("quantidade").value="";
+
+};
+
+
+
+
+
+
+document.getElementById("resetar").onclick = function(){
+
+
+let aluno =
+document.getElementById("aluno").value;
+
+
+
+localStorage.setItem(
+"raj_" + aluno,
+0
+);
+
+
+
+alert(
+"✔ RAJ resetado"
+);
+
+
+};
+
+
+
+
+
+
+document.getElementById("sair").onclick = function(){
+
+
+window.location.href = "index.html";
+
+
+};
+
+
+
+</script>
+
+
+
+</body>
+
+</html>

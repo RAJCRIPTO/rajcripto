@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Login - RAJCRIPTO</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+🟩 RAJCRIPTO
+</div>
+
+</header>
+
+<section class="login-area">
+
+<div class="login-box">
+
+<h1>🔐 Acesso Carteira</h1>
+
+<p>Entre para ver seus RAJCRIPTO</p>
+
+<input type="text" id="usuario" placeholder="Usuário">
+
+<input type="password" id="senha" placeholder="Senha">
+
+<button onclick="login()">Entrar</button>
+
+<p id="mensagem"></p>
+
+</div>
+
+</section>
+
+<!-- SCRIPTS -->
+
+<script src="js/script.js"></script>
+<script src="js/raj-system.js"></script>
+
+<script>
+
+function login() {
+
+  let usuario = document.getElementById("usuario").value;
+  let senha = document.getElementById("senha").value;
+
+  if (!usuario || !senha) {
+    document.getElementById("mensagem").innerText =
+      "Preencha todos os campos!";
+    return;
+  }
+
+  // senha padrão do sistema
+  if (senha !== "1234") {
+    document.getElementById("mensagem").innerText =
+      "Senha incorreta!";
+    return;
+  }
+
+  // verifica se o aluno existe no sistema (localStorage ou lista do script.js)
+  let alunosValidos = [
+    "Marcelo Santos","João Pedro","Maria Clara","Ana Beatriz","Pedro Henrique",
+    "Lucas Gabriel","Gabriel Silva","Matheus Oliveira","Rafael Souza","Gustavo Lima",
+    "Felipe Costa","Arthur Martins","Bruno Alves","Carolina Mendes","Juliana Ferreira",
+    "Larissa Rodrigues","Beatriz Almeida","Isabela Rocha","Eduardo Santos","Vinicius Pereira",
+    "Thiago Ribeiro","Daniel Moreira","Camila Barbosa","Mariana Lopes","Henrique Carvalho","Raquely Sales","Antônio Medeiros"
+  ];
+
+  if (!alunosValidos.includes(usuario)) {
+    document.getElementById("mensagem").innerText =
+      "Aluno não encontrado!";
+    return;
+  }
+
+  // salva aluno logado
+  localStorage.setItem("alunoLogado", usuario);
+
+  // garante que aluno já tenha saldo inicial
+  if (localStorage.getItem("raj_" + usuario) === null) {
+    localStorage.setItem("raj_" + usuario, 0);
+  }
+
+  window.location.href = "carteira.html";
+}
+
+</script>
+
+</body>
+
+</html>

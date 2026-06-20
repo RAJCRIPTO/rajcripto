@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Carteira RAJCRIPTO</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+
+
+<body>
+
+
+<header>
+
+<div class="logo">
+🟩 RAJCRIPTO
+</div>
+
+</header>
+
+
+
+<section class="carteira">
+
+
+<h1>🪙 Minha Carteira</h1>
+
+
+<h2 id="nomeAluno">
+Olá, aluno 👋
+</h2>
+
+
+
+<div class="saldo">
+
+<h3>
+Saldo RAJCRIPTO
+</h3>
+
+
+<h1 id="raj">
+0 RAJ
+</h1>
+
+
+</div>
+
+
+
+
+<div class="saldo">
+
+<h3>
+💰 Valor em reais
+</h3>
+
+
+<h1 id="reais">
+R$ 0,00
+</h1>
+
+
+</div>
+
+
+
+
+<h2>📊 Distribuição mensal</h2>
+
+
+<div class="item">
+📚 Fazer atividades<br>
+300 RAJ
+</div>
+
+
+<div class="item">
+📄 Trabalhos / Seminários<br>
+250 RAJ
+</div>
+
+
+<div class="item">
+👥 Presença nas aulas<br>
+150 RAJ
+</div>
+
+
+<div class="item">
+⭐ Comportamento<br>
+100 RAJ
+</div>
+
+
+<div class="item">
+📝 Provas<br>
+200 RAJ
+</div>
+
+
+
+<a href="index.html">
+<button>Sair</button>
+</a>
+
+
+</section>
+
+
+
+<script>
+
+
+let aluno =
+localStorage.getItem("alunoLogado");
+
+
+
+function atualizarCarteira(){
+
+
+if(!aluno){
+
+document.getElementById("nomeAluno").innerText =
+"Nenhum aluno logado";
+
+return;
+
+}
+
+
+
+let saldo =
+Number(localStorage.getItem("raj_" + aluno)) || 0;
+
+
+
+document.getElementById("nomeAluno").innerText =
+"Olá, " + aluno + " 👋";
+
+
+
+document.getElementById("raj").innerText =
+saldo + " RAJ";
+
+
+
+document.getElementById("reais").innerText =
+"R$ " + (saldo * 0.50).toFixed(2);
+
+
+}
+
+
+
+atualizarCarteira();
+
+
+setInterval(atualizarCarteira,2000);
+
+
+</script>
+
+
+
+</body>
+
+</html>
